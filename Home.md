@@ -64,7 +64,7 @@ La asociatividad de funciones es por izquierda, esto se puede ver más claro med
 
 3 + 1
 
-## Carácteristicas
+## Características
 
 ### Funciones de orden superior
 
