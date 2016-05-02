@@ -66,6 +66,31 @@ La asociatividad de funciones es por izquierda, esto se puede ver más claro med
 
 ## Características
 
+### Recursión
+
+En los lenguajes funcionales no existen los ciclos, así que muchas veces hay que reemplazarlos con funciones recursivas. A continuación un ejemplo de la misma función implementada con un ciclo for y con recursión (Ver en http://ideone.com/mCs1bh)
+
+`````````
+// Versión con for
+int contar ( string a, string b ) {
+	int r = 0;
+	int n = min ( a.size(), b.size() );
+	for ( int i = 0; i < n; ++i )
+		if ( a[i] == b[i] )
+			r++;
+	return r;
+}
+
+// Versión recursiva
+int contarRec ( string a, string b, int i ) {
+	if ( i == a.size() || i == b.size() )
+		return 0;
+	if ( a[i] == b[i] )
+		return 1 + contarRec(a,b,i+1);
+	return contarRec(a,b,i+1);
+}
+`````````
+
 ### Funciones de orden superior
 
 Son funciones que pueden tener una o mas funciones como argumento, o que retornan una función.
