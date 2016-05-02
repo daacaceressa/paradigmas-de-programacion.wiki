@@ -1,19 +1,95 @@
+## Filosofía del paradigma
+Es un paradigma de programación declarativa basado en el uso de funciones matemáticas, en contraste con la programación imperativa, que enfatiza los cambios de estado mediante la mutación de variables. La programación funcional tiene sus raíces en el cálculo lambda, un sistema formal desarrollado en los años 1930 para investigar la definición de función, la aplicación de las funciones y la recursión. Muchos lenguajes de programación funcionales pueden ser vistos como elaboraciones del cálculo lambda. 
+
+En la práctica, la diferencia entre una función matemática y la noción de una "función" utilizada en la programación imperativa, es que las funciones imperativas pueden tener efectos secundarios, como cambiar el valor de cálculos realizados previamente. Por esta razón carecen de transparencia referencial, es decir, la misma expresión sintáctica puede resultar en valores diferentes en varios momentos de la ejecución del programa. Con código funcional, en contraste, el valor generado por una función depende exclusivamente de los argumentos alimentados a la función. Al eliminar los efectos secundarios se puede entender y predecir el comportamiento de un programa mucho más fácilmente. Ésta es una de las principales motivaciones para utilizar la programación funcional.
+
+Los lenguajes de programación funcional, especialmente los puramente funcionales, han sido enfatizados en el ambiente académico y no tanto en el desarrollo comercial o industrial. Sin embargo, lenguajes de programación funcional como Scheme, Erlang, Rust, Objective Caml , Scala, F# y Haskell, han sido utilizados en aplicaciones comerciales e industriales por muchas organizaciones.
+
+#### Efectos secundarios
+
+Están referidos a los estados en los que puede estar el código mientras se ejecuta, una de las características ya mencionadas de la programación funcional es que es de tipo declarativo, por lo que no existe la variación de estados, estos efectos secundarios pueden referirse a:
+* Cambiar el valor de cálculos realizados previamente.
+* Entrada - salida de datos estándar o por archivo.
+* Modificar uno de los argumentos de la función.
+
+Al no existir efectos secundarios, podemos decir con total certeza que dada una misma entrada, el programa siempre retornara la misma salida, no importa cuantas veces se ejecute.
+
 ## Cálculo Lambda
 
 Es el más pequeño lenguaje universal de programación, consiste en en una regla de transformación simple (sustituir variables) y un esquema simple para definir funciones.
 
 El cálculo lambda se puede decir que es equivalente a las máquinas Turing porque es capaz de evaluar y expresar cualquier función computable. Originalmente, Church había tratado de construir un sistema formal completo para modelar la Matemática; pero cuando éste se volvió susceptible a la paradoja de Russell, separó del sistema al cálculo lambda y lo usó para estudiar la computabilidad, culminando en la respuesta negativa al problema de la parada.
 
-Considérese las siguientes dos Funciones. Por un lado, la Función Identidad I(x) = x, que toma un único argumento, x, e inmediatamente devuelve x. Por otro lado, la función suma S(x,y) = x + y, que toma dos argumentos, x e y, y devuelve la suma de ambos: x + y. Usando estas dos funciones como ejemplo, es posible hacer algunas observaciones útiles acerca de varias ideas fundamentales del cálculo lambda.
+Considérese las siguientes dos funciones. Por un lado, la función identidad I(x) = x, que toma un único argumento, x, e inmediatamente devuelve x. Por otro lado, la función suma S(x,y) = x + y, que toma dos argumentos, x e y, y devuelve la suma de ambos: x + y, usando estas dos funciones como ejemplo podemos decir:
 
-La primera observación es que las funciones no necesitan ser explícitamente nombradas. Esto es, la función S(x,y) = x + y puede ser reescrita como una función anónima: x,y → x + y (que se lee: «el par de x e y se mapea a x + y»). Del mismo modo, I(x) = x puede ser reescrita de forma anónima como x → x, que se lee: «el argumento x se mapea a sí mismo».
+* Las funciones no necesitan ser explícitamente nombradas. Esto es, la función S(x,y) = x + y puede ser reescrita como una función anónima: `x,y → x + y` (que se lee: «el par de x e y se mapea a x + y»). Del mismo modo, I(x) = x puede ser reescrita de forma anónima como `x → x`, que se lee: «el argumento x se mapea a sí mismo».
 
-La segunda observación es que el nombre que se asigne a los argumentos de la función es generalmente irrelevante. Esto es, x → x e y → y expresan la misma función: la función identidad. Del mismo modo, x,y → x + y y u,v → u + v expresan la misma función: la función suma.
+* El nombre que se asigne a los argumentos de la función es generalmente irrelevante. Esto es, `x → x` e `y → y` expresan la misma función: la función identidad. Del mismo modo, `x,y → x + y` y `u,v → u + v` expresan la misma función: la función suma, por ejemplo, al tomar los números 2 y 3 como argumentos, se obtiene:
+
+2 , 3 → x + y
+
+2 + 3
+
+5
+
+#### Currificación
+
+Toda función que requiere más de un argumento, como por ejemplo la función suma, puede ser reescrita como una función que acepta un único argumento, pero que devuelve una serie de funciones, las cuales a su vez aceptan un único argumento. Por ejemplo, `x,y → x + y` puede ser reescrita como `x → (y → x + y)`, a esta transformación se conoce como currificación. Considérese la versión currificada de la función suma:
+
+`x → (y → x + y)`
+
+Si se toma al número 2 como argumento, se obtiene la función:
+
+`y → 2 + y`
+
+Y tomando luego al número 3 como argumento, se obtiene:
+
+`2 + 3 = 5`
 
 #### Notación-λ
 
-* Variable: `<exp-λ> ::= <variable>`
+* Variable:                 `<exp-λ> ::= <variable>`
 * Función:                  `<exp-λ> ::= λ<variable> . <exp-λ>`
 * Aplicación de función:    `<exp-λ> ::= <exp-λ><exp-λ>`
 
+Por ejemplo, la función identidad antes vista como x → x se escribiría λx.x mediante la notación lambda, y la función suma currificada `x → (y → x + y)` sería λx.(λy.x+y).
 
+#### Asociatividad
+
+La asociatividad de funciones es por izquierda, esto se puede ver más claro mediante un ejemplo: Consideremos la expresión lambda (λx.x + 1) (λz.z) 3 , al escribir los paréntesis necesarios para mostrar el orden de las operaciones, la expresión quedaría de la siguiente forma:
+
+( (λx.x + 1)(λz.z) ) 3 , la cual se operaría:
+
+(λz.z + 1) 3
+
+3 + 1
+
+## Lenguajes
+
+A continuación se mencionarán y se dará una breve introducción con algunos ejemplos de lenguajes que implementan características del paradigma de programación funcional:
+
+* Scala: Es un lenguaje de programación multi-paradigma diseñado para expresar patrones comunes de programación que integra características de lenguajes funcionales y orientados a objetos. La implementación actual corre en la máquina virtual de Java y es compatible con las aplicaciones Java existentes. En Scala las funciones son valores de primera clase, soportando funciones anónimas, orden superior, funciones anidadas y currificación. Scala viene integrado de fábrica con la técnica de pattern matching para modelar tipos algebraicos usados en muchos lenguajes funcionales. El siguiente código muestra una de las características de la programación funcional, el pasar funciones como argumentos de otras funciones.
+
+``````````
+Object Temporizador {
+  def unaVezPorSegundo( repite : () >= unit ) {
+    while (true) { repite(); Thread sleep 1000 }
+  }
+  def elTiempoVuela() {
+    println("el tiempo pasa volando.....") 
+  }
+  def main(args : Array[String]) {
+    unaVezPorSegundo( elTiempoVuela )
+  }
+}
+`````````
+Este código define la función unaVezPorSegundo, la cual ejecuta una función (en este caso elTiempoVuela) y espera un segundo para ejecutarla de nuevo una y otra vez.
+
+* Scheme: Es un lenguaje funcional (si bien impuro pues sus estructuras de datos no son inmutables) y un dialecto de Lisp. Fue desarrollado por Guy L. Steele y Gerald Jay Sussman en la década de los setenta e introducido en el mundo académico a través de una serie de artículos conocidos como los Lambda Papers de Sussman y Steele. La filosofía de Scheme es minimalista. Su objetivo no es acumular un gran número de funcionalidades, sino evitar las debilidades y restricciones que hacen necesaria su adición. Así, Scheme proporciona el mínimo número posible de nociones primitivas, construyendo todo lo demás a partir de un reducido número de abstracciones. Las listas son la estructura de datos básica del lenguaje, que también ofrece arrays entre sus tipos predefinidos. Debido a su especificación minimalista, no hay sintaxis explícita para crear registros o estructuras, o para programación orientada a objetos, pero muchas implementaciones ofrecen dichas funcionalidades. El siguiente ejemplo muestra porque Scheme es un lenguaje funcional impuro, permitiendo realizar estructuras como for, las cuales incumplen la regla de que los objetos son inmutables.
+`````````
+( do ((i 0 (+ i 1)) )
+   ((i = 5) )
+   (display i))
+`````````
+Este código es un for desde 0 hasta 5, el cual imprime el valor del iterador en cada loop.
+* Haskell: Es un lenguaje de programación estandarizado multi-propósito puramente funcional con semánticas no estrictas y fuerte tipificación estática. Su nombre se debe al lógico estadounidense Haskell Curry. En Haskell, "una función es un ciudadano de primera clase" del lenguaje de programación. Como lenguaje de programación funcional, el constructor de controles primario es la función. El lenguaje tiene sus orígenes en las observaciones de Haskell Curry y sus descendientes intelectuales. Las características más interesantes de Haskell incluyen el soporte para tipos de datos y funciones recursivas, listas, tuplas, guardas y calce de patrones.
