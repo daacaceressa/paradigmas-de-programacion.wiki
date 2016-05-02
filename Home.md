@@ -64,6 +64,32 @@ La asociatividad de funciones es por izquierda, esto se puede ver más claro med
 
 3 + 1
 
+## Ventajas
+
+1. Altos niveles de abstracción: El código muestra un mayor énfasis en el "¿qué se hace?" en lugar del "¿cómo se hace?".
+
+2. Código declarativo y comprensible: Debido a los altos niveles de abstracción, los programas que aplican este paradigma suelen ser más cortos y fáciles de entender que sus versiones en programación imperativa.
+
+3. La evaluación perezosa: Esta estrategia de evaluación permite realizar cálculos por demanda, evitando gasto computacional innecesario. El ejemplo más claro está en la utilización de listas infinitas.
+
+4. Las características del paradigma, en especial la utilización de funciones puras, permiten realizar ciertas optimizaciones particulares.
+
+5. Mayor probabilidad de aplicar expansión en línea: Esta es una optimización del compilador que sustituye los llamados a una función por la definición directa de dicha función, de tal forma que se ahorre tiempo y espacio durante la ejecución.
+
+6. Optimizaciones a partir de la utilización de funciones puras: Las funciones puras nos garantizan la ausencia de efectos secundarios. Esto a su vez nos permite aplicar las siguientes mejoras:
+
+    * Se pueden eliminar las funciones cuyo resultado no sea utilizado.
+    * Una función retornará lo mismo siempre que se ejecute con los mismos parámetros, por lo cuál se puede evitar la repetición de cálculos mediante el uso de memoria caché.
+    * El orden de ejecución de las funciones puede ser cambiado o incluso se puede llegar a aplicar paralelismo cuando no exista dependencia de datos entre dichas funciones.
+
+## Desventajas
+
+1. Dificultad inicial para producir buen código: Esto debido a que un programador suele estar acostumbrado al pensamiento de la programación imperativa, tomando un poco de tiempo que la persona logre adaptarse y generar código útil.
+
+2. Generación de grandes cantidades de short-lived garbage: Esto se debe principalmente a la caracteristica de inmutabilidad. Los garbage collectors tienden a optimizar este aspecto.
+
+3. Menor eficiencia en el uso de CPU comparados con su contraparte imperativa: Debido principalmente a que muchas estructuras de variables mutables (como los arreglos) tienen una sencilla implementación en un paradigma imperativo, mientras que en la programación funcional no es fácil crear componentes homólogos inmutables con la misma eficiencia.
+
 ## Lenguajes
 
 A continuación se mencionarán y se dará una breve introducción con algunos ejemplos de lenguajes que implementan características del paradigma de programación funcional:
@@ -93,3 +119,20 @@ Este código define la función unaVezPorSegundo, la cual ejecuta una función (
 `````````
 Este código es un for desde 0 hasta 5, el cual imprime el valor del iterador en cada loop.
 * Haskell: Es un lenguaje de programación estandarizado multi-propósito puramente funcional con semánticas no estrictas y fuerte tipificación estática. Su nombre se debe al lógico estadounidense Haskell Curry. En Haskell, "una función es un ciudadano de primera clase" del lenguaje de programación. Como lenguaje de programación funcional, el constructor de controles primario es la función. El lenguaje tiene sus orígenes en las observaciones de Haskell Curry y sus descendientes intelectuales. Las características más interesantes de Haskell incluyen el soporte para tipos de datos y funciones recursivas, listas, tuplas, guardas y calce de patrones.
+
+##Aplicaciones:
+
+La programación funcional es sobre todo popular en el ámbito académico, sin embargo a continuación se presentan algunas aplicaciones que se les ha dado a diferentes lenguajes funcionales.
+
+* Scheme:
+    * Desarrollo de aplicaciones para los primeros ordenadores de la firma Apple Macintosh.
+    * Desarrollo de sistemas de simulación y de control de telescopio.
+    * En el MIT se da uso a la programación funcional dentro de un curso de mecánica clásica avanzada. Este curso utiliza el libro llamado Structure and Interpretation of Classical Mechanics (SICM), en el cual se busca explicar fenómenos físicos usando programas para simularlos.
+
+* Erlang: Este lenguaje se caracteriza por aplicar tanto programación funcional como concurrente. Fue diseñado para tener un enfoque hacia las aplicaciones distribuidas y tolerantes a fallos. Dentro de sus características principales encontramos la capacidad de proporcionar cambio en caliente de código. Estas propiedades lo han hecho útil dentro del campo de las telecomunicaciones, razón por la cual empresas como WhatsApp, Facebook y T-Mobile lo han usado dentro del desarrollo de algunos de sus proyectos.
+
+* Haskell:
+    * Desarrollo de sistemas aeroespaciales.
+    * Programación web.
+    * Diseño de hardware.  
+En el siguiente link se encuentra un gran listado de aplicaciones que se le ha dado a Haskell en la industria: https://wiki.haskell.org/Haskell_in_industry
