@@ -68,21 +68,20 @@ La asociatividad de funciones es por izquierda, esto se puede ver más claro med
 
 ### Funciones de orden superior
 
-Son funciones que pueden tener una o mas funciones como argumento, o que pueden retornar una función.
+Son funciones que pueden tener una o mas funciones como argumento, o que retornan una función.
 
 `````````
-def g (x):
-   return x+3
 def squareF (fu, x):
    return fu(x) * fu(x)
-print squareF(g,4)
+def comp(f,g):
+	return lambda x: f(g(x))
 `````````
 
-La función squareF es una función de orden superior porque uno de sus argumentos (fu) es una función.
+La función *squareF* es una función de orden superior porque uno de sus argumentos(*fu*) es una función. La función *comp* es una función de orden superior porque retorna una función. (Código en http://ideone.com/5ObscB)
 
 ### Funciones puras
 
-Son funciones que no tienen efectos secundarios. Si una función pura se llama dos veces con la misma entrada, resultará en la misma salida.
+Son funciones que no tienen efectos secundarios. Si una función pura se llama dos veces con la misma entrada, resultará en la misma salida. Ver los ejemplos en http://ideone.com/VLCx1o.
 
 #### Ejemplos de funciones no puras (C++)
 
@@ -135,7 +134,12 @@ double s(double x) {
 
 ### Objetos inmutables
 
-Todos los objetos son contantes, en un lenguaje funcional no es posible declarar una variable, asignarle un valor, y después reemplazar el valor asignado.
+Todos los objetos son constantes, en un lenguaje funcional no es posible declarar un objeto, asignarle un valor, y después reemplazar el valor asignado. Por ejemplo, en Haskell, si se tiene una valor *n*, no se puede hacer *let n = n-1*, si se quiere guardar el valor *n-1* se tendría que guardar en otro objeto, por ejemplo: *let n2 = n-1*. Ver ejemplo en http://ideone.com/eRRcDU.
+
+### Evaluación perezosa
+
+Algunos lenguajes funciones no evalúan expresiones que no son usadas. Esto puede reducir el tiempo de ejecución de algunas funciones en tiempo exponencial, también permite declarar infinitos valores, ya que siempre y cuando solo se use un número finito solo estos se calcularán. Ver ejemplo en http://ideone.com/8sd0yF.
+
 ## Ventajas
 
 1. Altos niveles de abstracción: El código muestra un mayor énfasis en el "¿qué se hace?" en lugar del "¿cómo se hace?".
