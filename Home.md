@@ -64,6 +64,78 @@ La asociatividad de funciones es por izquierda, esto se puede ver más claro med
 
 3 + 1
 
+## Carácteristicas
+
+### Funciones de orden superior
+
+Son funciones que pueden tener una o mas funciones como argumento, o que pueden retornar una función.
+
+`````````
+def g (x):
+   return x+3
+def squareF (fu, x):
+   return fu(x) * fu(x)
+print squareF(g,4)
+`````````
+
+La función squareF es una función de orden superior porque uno de sus argumentos (fu) es una función.
+
+### Funciones puras
+
+Son funciones que no tienen efectos secundarios. Si una función pura se llama dos veces con la misma entrada, resultará en la misma salida.
+
+#### Ejemplos de funciones no puras (C++)
+
+`````````
+void add(int& val, int inc) {
+  val += inc;
+}
+`````````
+Modifica la variable val, lo cual es un efecto secundario.
+
+
+`````````
+int read() {
+  int a;
+  cin >> a;
+  return a;
+}
+`````````
+Puede dar salidas distintas en dos llamados con los mismos argumentos.
+
+
+`````````
+int f(int x) {
+  int r = rand();
+  return x + r%2;
+}
+`````````
+Puede dar salidas distintas en dos llamados con los mismos argumentos.
+
+#### Ejemplos de funciones puras  (C++)
+
+`````````
+int max3(int a, int b, int c) {
+  return max(a,max(b,c));
+}
+`````````
+
+`````````
+int sum(int n) {
+  if ( n == 0 ) return 0;
+  return n + sum(n-1);
+}
+`````````
+
+`````````
+double s(double x) {
+  return sin(x);
+}
+`````````
+
+### Objetos inmutables
+
+Todos los objetos son contantes, en un lenguaje funcional no es posible declarar una variable, asignarle un valor, y después reemplazar el valor asignado.
 ## Ventajas
 
 1. Altos niveles de abstracción: El código muestra un mayor énfasis en el "¿qué se hace?" en lugar del "¿cómo se hace?".
